@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { StructuredData } from "@/components/site/StructuredData";
 import { Hero } from "@/components/sections/Hero";
 import { Trust } from "@/components/sections/Trust";
 import { Services } from "@/components/sections/Services";
@@ -5,6 +7,10 @@ import { Work } from "@/components/sections/Work";
 import { Why } from "@/components/sections/Why";
 import { Testimonial } from "@/components/sections/Testimonial";
 import { Contact } from "@/components/sections/Contact";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 /**
  * Section order: the boldness lives in Hero and Work.
@@ -16,6 +22,7 @@ import { Contact } from "@/components/sections/Contact";
 export default function Home() {
   return (
     <>
+      <StructuredData />
       <Hero />
       <Trust />
       <Work />

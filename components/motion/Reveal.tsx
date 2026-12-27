@@ -82,12 +82,15 @@ export function Reveal({
  * readable in the markup.
  */
 export function MaskLines({
+  as: Tag = "div",
   lines,
   className,
   lineClassName,
   delay = 0,
   play = true,
 }: {
+  /** "h1" waar deze regels de paginatitel zijn. */
+  as?: "div" | "h1";
   lines: ReactNode[];
   className?: string;
   lineClassName?: string;
@@ -95,7 +98,7 @@ export function MaskLines({
   /** Hero passes false and drives the spans from its own load timeline. */
   play?: boolean;
 }) {
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLDivElement & HTMLHeadingElement>(null);
   const { reduced } = useMotion();
 
   useEffect(() => {
@@ -128,12 +131,12 @@ export function MaskLines({
   }, [reduced, delay, play]);
 
   return (
-    <div ref={ref} className={className}>
+    <Tag ref={ref} className={className}>
       {lines.map((line, i) => (
         <span key={i} className={`line-mask ${lineClassName ?? ""}`}>
           <span data-line>{line}</span>
         </span>
       ))}
-    </div>
+    </Tag>
   );
 }

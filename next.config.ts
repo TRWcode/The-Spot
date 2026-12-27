@@ -34,6 +34,7 @@ const MOVED: Record<string, string> = {
   "/": "/",
   "/portfolio": "/werk",
   "/cases": "/werk",
+  "/diensten": "/#diensten",
   "/over-ons": "/over-ons",
   "/contact": "/contact",
   "/privacy": "/privacy",

@@ -16,11 +16,11 @@ const OG_IMAGE = { url: "/og.jpg", width: 1200, height: 630, alt: `${site.name} 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${site.name} | ${site.tagline}`,
+    default: `${site.name} | ${site.seoTitle}`,
     template: `%s | ${site.name}`,
   },
   description:
-    "The SPOT maakt video en social media content die aandacht pakt en blijft plakken. Van particulier tot merk, uit Wormerveer.",
+    "The SPOT maakt video en social media content die aandacht pakt en blijft plakken. Van particulier tot merk, uit Wormerveer in de Zaanstreek.",
   keywords: [
     "videoproductie",
     "social media content",
@@ -30,11 +30,12 @@ export const metadata: Metadata = {
     "bedrijfsvideo",
     "reels",
   ],
-  alternates: { canonical: "/" },
+  // Hier bewust geen canonical en geen og:url. Alles in deze layout wordt door
+  // elke pagina geërfd, en dan meldt een case zich bij Google als kopie van de
+  // homepage. Elke pagina zet zijn eigen canonical.
   openGraph: {
     type: "website",
     locale: "nl_NL",
-    url: SITE_URL,
     siteName: site.name,
     title: `${site.name} | ${site.tagline}`,
     description: "Video en content die aandacht pakt en blijft plakken. Van particulier tot merk.",

@@ -36,6 +36,7 @@ export default function AboutPage() {
           </Reveal>
 
           <MaskLines
+            as="h1"
             className="mt-4 max-w-[14ch] font-display text-h1 leading-[0.98] font-semibold -tracking-[0.03em]"
             lines={["Gemaakt om", "impact te maken."]}
             delay={0.1}

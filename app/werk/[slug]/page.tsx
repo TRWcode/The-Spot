@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { YouTubeEmbed } from "@/components/ui/YouTubeEmbed";
+import { CaseStructuredData } from "@/components/site/StructuredData";
 import { CaseBody } from "@/components/sections/CaseBody";
 import { work, site } from "@/lib/content";
 import { logoForCase } from "@/lib/logos";
@@ -30,6 +31,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   return {
     title,
     description: item.intro,
+    alternates: { canonical: `/werk/${slug}` },
     openGraph: {
       title: `${title} | ${site.name}`,
       description: item.intro,
@@ -54,6 +56,7 @@ export default async function CasePage({ params }: { params: Promise<Params> }) 
 
   return (
     <>
+      <CaseStructuredData item={item} />
       <article className="case-page pt-[124px] md:pt-[132px]">
         <div className="case-hero shell">
           <Link href="/werk" className="btn-text text-ink-2 hover:text-ink">

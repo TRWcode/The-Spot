@@ -9,11 +9,16 @@
 export const site = {
   name: "The SPOT",
   tagline: "Videoproductie | Social media content",
+  /** Achter de naam in de titel van de homepage, dus in Google. Niet zichtbaar op de site. */
+  seoTitle: "Videoproductie in Wormerveer en de Zaanstreek",
   city: "Wormerveer",
   email: "beer@dikkeboomspotproducties.nl",
   phone: "+31 6 22 82 99 16",
   phoneHref: "+31622829916",
   address: "Witte Vlinderweg 12C, 1521 PS Wormerveer",
+  /** Hetzelfde adres in losse delen, voor de gestructureerde data. */
+  street: "Witte Vlinderweg 12C",
+  postalCode: "1521 PS",
   /**
    * One name everywhere: SPOT post & video Producties is per 02-08-2026 geen
    * handelsnaam meer, dus de juridische pagina's noemen alleen The SPOT en is
@@ -143,6 +148,8 @@ export const work = {
       client: "Kinderfysio Haarlem",
       year: "2025",
       youtube: "04F0yBpYV7g",
+      uploaded: "2025-05-26T01:49:48-07:00", // uploaddatum en duur komen van YouTube
+      duration: "PT1M22S",
       poster: "/media/posters/kinderfysio-haarlem.jpg",
       clip: "/media/clips/kinderfysio-haarlem.mp4",
       span: "md:col-span-7",
@@ -169,6 +176,8 @@ export const work = {
       client: "Khione",
       year: "2025",
       youtube: "T1fnpahch_Y",
+      uploaded: "2025-05-26T01:46:16-07:00", // uploaddatum en duur komen van YouTube
+      duration: "PT2M13S",
       poster: "/media/posters/khione-cold-therapy.jpg",
       clip: "/media/clips/khione-cold-therapy.mp4",
       span: "md:col-span-5",
@@ -189,6 +198,8 @@ export const work = {
       client: "De Groot Recreatie",
       year: "2025",
       youtube: "b2jzuCYWGIM",
+      uploaded: "2025-05-26T01:45:12-07:00", // uploaddatum en duur komen van YouTube
+      duration: "PT1M57S",
       poster: "/media/posters/de-groot-recreatie.jpg",
       clip: "/media/clips/de-groot-recreatie.mp4",
       span: "md:col-span-5",
@@ -207,6 +218,8 @@ export const work = {
       client: "CLOK",
       year: "2025",
       youtube: "KKfTxySg9Ms",
+      uploaded: "2026-03-23T06:37:23-07:00", // uploaddatum en duur komen van YouTube
+      duration: "PT2M17S",
       poster: "/media/posters/clok.jpg",
       clip: "/media/clips/clok.mp4",
       span: "md:col-span-7",

@@ -5,6 +5,7 @@ import { site } from "@/lib/content";
 export const metadata: Metadata = {
   title: "Algemene voorwaarden",
   description: `De algemene voorwaarden van ${site.name}.`,
+  alternates: { canonical: "/voorwaarden" },
   robots: { index: true, follow: true },
 };
 

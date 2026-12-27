@@ -5,6 +5,7 @@ import { site } from "@/lib/content";
 export const metadata: Metadata = {
   title: "Disclaimer",
   description: `De disclaimer van ${site.name}.`,
+  alternates: { canonical: "/disclaimer" },
   robots: { index: true, follow: true },
 };
 

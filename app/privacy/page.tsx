@@ -5,6 +5,7 @@ import { site } from "@/lib/content";
 export const metadata: Metadata = {
   title: "Privacyverklaring",
   description: `Hoe ${site.name} omgaat met persoonsgegevens.`,
+  alternates: { canonical: "/privacy" },
   robots: { index: true, follow: true },
 };
 
