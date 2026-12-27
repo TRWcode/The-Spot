@@ -1,9 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { Reveal } from "@/components/motion/Reveal";
 import { HoverVideo } from "@/components/ui/HoverVideo";
 import { ServiceIcon } from "@/components/brand/ServiceIcon";
-import { services } from "@/lib/content";
+import { servicePages, services } from "@/lib/content";
 import { resolveVideo } from "@/lib/video";
 
 /**
@@ -56,6 +57,18 @@ export function Services() {
                 <div className="p-6">
                   <h3 className="text-h3">{s.title}</h3>
                   <p className="mt-3 text-[15px] leading-relaxed text-ink-2">{s.body}</p>
+                  <ul className="mt-4 flex flex-wrap gap-x-7">
+                    {s.pages.map((slug) => {
+                      const page = servicePages.find((p) => p.slug === slug);
+                      return page ? (
+                        <li key={slug}>
+                          <Link href={`/diensten/${slug}`} className="btn-text hover:text-blue">
+                            {page.label} <span aria-hidden>→</span>
+                          </Link>
+                        </li>
+                      ) : null;
+                    })}
+                  </ul>
                 </div>
               </article>
             );

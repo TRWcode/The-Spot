@@ -1,4 +1,4 @@
-import { about, services, site, type WorkItem } from "@/lib/content";
+import { about, services, site, type ServicePage, type WorkItem } from "@/lib/content";
 import { SITE_URL } from "@/lib/site-url";
 
 function JsonLd({ data }: { data: object }) {
@@ -93,6 +93,41 @@ export function CaseStructuredData({ item }: { item: WorkItem }) {
           { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
           { "@type": "ListItem", position: 2, name: "Werk", item: `${SITE_URL}/werk` },
           { "@type": "ListItem", position: 3, name: item.project, item: url },
+        ],
+      },
+    ],
+  };
+
+  return <JsonLd data={data} />;
+}
+
+/** De dienst op een dienstenpagina, plus het kruimelpad ernaartoe. */
+export function ServiceStructuredData({ service }: { service: ServicePage }) {
+  const url = `${SITE_URL}/diensten/${service.slug}`;
+
+  const data = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "@id": `${url}#dienst`,
+        name: service.title,
+        serviceType: service.label,
+        description: service.description,
+        url,
+        areaServed: ["Zaanstreek", "Nederland"],
+        provider: {
+          "@type": "ProfessionalService",
+          "@id": `${SITE_URL}/#bedrijf`,
+          name: site.name,
+          url: `${SITE_URL}/`,
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: service.label, item: url },
         ],
       },
     ],

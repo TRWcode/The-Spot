@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Wordmark } from "@/components/brand/Wordmark";
 import { SocialIcon } from "@/components/brand/SocialIcon";
-import { legal, nav, site } from "@/lib/content";
+import { legal, nav, servicePages, site } from "@/lib/content";
 import { navHref } from "@/lib/nav";
 import { socialProfiles } from "@/lib/socials";
 import { ScrollTop } from "@/components/site/ScrollTop";
@@ -11,7 +11,7 @@ export function Footer() {
   return (
     <footer className="border-t border-line bg-paper">
       <div className="shell py-16">
-        <div className="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1.2fr]">
+        <div className="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_1.1fr_1.4fr]">
           <div>
             {/* The lockup, at the size the mark is actually legible. `handoff`
                 stays with the header: the hero's flying mark has exactly one
@@ -38,6 +38,22 @@ export function Footer() {
                   >
                     {item.label}
                   </HashLink>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav aria-label="Diensten">
+            <p className="eyebrow mb-2">Diensten</p>
+            <ul className="flex flex-col">
+              {servicePages.map((s) => (
+                <li key={s.slug}>
+                  <Link
+                    href={`/diensten/${s.slug}`}
+                    className="flex min-h-[44px] items-center text-[15px] hover:text-blue"
+                  >
+                    {s.label}
+                  </Link>
                 </li>
               ))}
             </ul>

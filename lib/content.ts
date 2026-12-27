@@ -100,12 +100,14 @@ export const services = {
       title: "Videoproductie op maat",
       body: "Van concept tot eindmontage. Bedrijfsfilms, commercials en aftermovies die precies vertellen wat jij bedoelt.",
       icon: "film",
+      pages: ["bedrijfsvideo", "aftermovie"],
       poster: "/media/posters/service-video.jpg", // TODO: echte still; tot dan toont de kaart het geanimeerde mark
     },
     {
       title: "Social media content",
       body: "Reels, shorts en campagnes die het algoritme snapt. Gemaakt om te scrollen, gebouwd om te blijven hangen.",
       icon: "social",
+      pages: ["social-media-content"],
       poster: "/media/posters/service-social.jpg", // TODO
     },
   ],
@@ -237,6 +239,167 @@ export const work = {
 } as const;
 
 export type WorkItem = (typeof work.items)[number];
+
+/**
+ * /diensten/[slug]: een eigen pagina per dienst.
+ *
+ * Op de homepage staan de diensten in twee korte kaarten, en daar vindt
+ * niemand je op die zoekt op "bedrijfsvideo laten maken". Deze pagina's
+ * beantwoorden die vraag.
+ *
+ * Alles hier is afgeleid van wat elders op de site al staat. Prijzen,
+ * levertijden en aantallen correctierondes staan er bewust niet in: die heeft
+ * Beer niet aangeleverd.
+ *
+ * `cases` bepaalt ook de weg terug: een casepagina linkt naar de dienst waar
+ * hij hier onder hangt.
+ */
+export const servicePages: ServicePage[] = [
+  {
+    slug: "bedrijfsvideo",
+    label: "Bedrijfsvideo",
+    title: "Bedrijfsvideo laten maken",
+    metaTitle: "Bedrijfsvideo laten maken in de Zaanstreek",
+    description:
+      "Bedrijfsvideo laten maken? The SPOT uit Wormerveer regelt concept, opname en montage. Je krijgt binnen één werkdag antwoord en een voorstel op maat.",
+    lead: "Laat zien wie je bent en wat je doet, nog voordat iemand je belt. Wij regelen het concept, de opname en de montage vanuit onze studio in Wormerveer.",
+    usesTitle: "Waar je hem voor inzet",
+    uses: [
+      {
+        title: "Je bedrijf voorstellen",
+        body: "Het team, de locatie en hoe jullie werken. Bij Kinderfysio Haarlem zien ouders wie er achter de praktijk staat, nog voordat ze binnenstappen.",
+      },
+      {
+        title: "Een product uitleggen",
+        body: "Een handleiding die je kunt volgen in plaats van lezen. Voor Khione filmden we de opbouw stap voor stap, zodat klanten het zelf kunnen.",
+      },
+      {
+        title: "Klanten voorbereiden",
+        body: "Vertel vooraf wat iemand kan verwachten. Deelnemers van De Groot Recreatie weten zo wat een wadlooptocht inhoudt voordat ze aan de start staan.",
+      },
+    ],
+    cases: ["kinderfysio-haarlem", "khione-cold-therapy", "de-groot-recreatie"],
+    faq: [
+      {
+        q: "Wat kost een bedrijfsvideo?",
+        a: "Dat hangt af van wat je wilt laten zien, hoeveel draaidagen er nodig zijn en waar je de video gaat gebruiken. Na een kort gesprek krijg je een voorstel met concept, planning en prijs op één pagina.",
+      },
+      {
+        q: "Moet ik zelf al een script hebben?",
+        a: "Nee. Een idee of een vraag is genoeg om te beginnen. Het concept maken we samen, en daarna regelen wij de opname, montage, kleur en muziek.",
+      },
+      {
+        q: "Werken jullie alleen in de Zaanstreek?",
+        a: "Nee. De studio staat in Wormerveer, maar we komen ook naar jou toe. Zo maakten we een bedrijfsvideo voor een praktijk in Haarlem en filmden we een evenement in Apeldoorn.",
+      },
+    ],
+  },
+  {
+    slug: "aftermovie",
+    label: "Aftermovie",
+    title: "Aftermovie laten maken",
+    metaTitle: "Aftermovie laten maken voor je evenement",
+    description:
+      "Aftermovie laten maken van je evenement? The SPOT uit Wormerveer filmt met camera en drone en verzorgt de montage. Vertel wat je plant en krijg een voorstel op maat.",
+    lead: "Je evenement duurt een dag, de film gaat langer mee. Wij leggen de sfeer, de energie en de schaal vast en maken er één sterke video van.",
+    usesTitle: "Waar je hem voor inzet",
+    uses: [
+      {
+        title: "De volgende editie vullen",
+        body: "Niets verkoopt een evenement zo goed als beeld van de vorige keer. Wie twijfelt, ziet meteen wat er te beleven valt.",
+      },
+      {
+        title: "Bezoekers en partners bedanken",
+        body: "Een film om na te sturen aan iedereen die erbij was of het mogelijk maakte.",
+      },
+      {
+        title: "Laten zien wat je organiseert",
+        body: "Op je site, in een presentatie of op social media. Eén video zegt meer dan een fotoalbum.",
+      },
+    ],
+    cases: ["clok"],
+    faq: [
+      {
+        q: "Filmen jullie ook met een drone?",
+        a: "Ja. Bij de Dag van Economische Zaken in Apeldoorn combineerden we camerabeelden met drone-opnames. Of vliegen op jouw locatie mag, zoeken we vooraf uit.",
+      },
+      {
+        q: "Wat kost een aftermovie?",
+        a: "Dat hangt vooral af van de duur van het evenement, de grootte van het terrein en wat er tegelijk gebeurt. Je krijgt een voorstel met concept, planning en prijs op één pagina.",
+      },
+      {
+        q: "Wanneer moet ik jullie boeken?",
+        a: "Zodra je de datum weet, want die ligt vast. Is het al kort dag? Bel dan even, soms kunnen we snel schakelen.",
+      },
+    ],
+  },
+  {
+    slug: "social-media-content",
+    label: "Social media content",
+    title: "Social media content laten maken",
+    metaTitle: "Social media content laten maken",
+    description:
+      "Reels, shorts en campagnes laten maken? The SPOT uit Wormerveer bedenkt, filmt en monteert content voor social media, en denkt mee over de strategie.",
+    lead: "Reels, shorts en campagnes die passen bij je merk. Wij bedenken, filmen en monteren ze, en denken mee over de strategie erachter.",
+    usesTitle: "Wat we voor je maken",
+    uses: [
+      {
+        title: "Reels en shorts",
+        body: "Korte, staande video's voor Instagram, TikTok en YouTube. Gemaakt om te scrollen, gebouwd om te blijven hangen.",
+      },
+      {
+        title: "Campagnes",
+        body: "Een reeks video's rond één boodschap, bijvoorbeeld voor een nieuw product, een actie of een opening.",
+      },
+      {
+        title: "Strategie en beheer",
+        body: "Goede content werkt beter met een plan. We helpen ook met social media management, zodat je zichtbaar blijft.",
+      },
+    ],
+    cases: [],
+    faq: [
+      {
+        q: "Kunnen jullie ook het beheer overnemen?",
+        a: "Ja, social media management hoort bij wat we doen. In een kort gesprek bespreken we wat je zelf wilt blijven doen en wat je liever uit handen geeft.",
+      },
+      {
+        q: "Wat kost social media content?",
+        a: "Dat hangt af van hoeveel video's je wilt en hoe vaak je plaatst. Je krijgt een voorstel met concept, planning en prijs op één pagina.",
+      },
+      {
+        q: "Moet ik zelf voor de camera?",
+        a: "Dat hoeft niet. Mensen kijken graag naar mensen, maar een product, een werkplaats of een collega kan net zo goed de hoofdrol krijgen.",
+      },
+    ],
+  },
+];
+
+export type ServicePage = {
+  slug: string;
+  label: string;
+  /** De H1, en dus zoals iemand het intikt. */
+  title: string;
+  /** In Google, met " | The SPOT" erachter. */
+  metaTitle: string;
+  description: string;
+  lead: string;
+  usesTitle: string;
+  uses: { title: string; body: string }[];
+  /** Slugs uit `work.items`. Leeg mag: dan valt het blok met cases weg. */
+  cases: WorkItem["slug"][];
+  faq: { q: string; a: string }[];
+};
+
+/** Hoe het loopt, voor elke dienst hetzelfde. */
+export const serviceProcess = {
+  title: "Zo pakken we het aan",
+  steps: [
+    { title: "Kennismaken", body: "We bellen of drinken koffie. Twintig minuten is meestal genoeg." },
+    { title: "Voorstel", body: "Concept, planning en prijs op één pagina." },
+    { title: "Opname", body: "Bij jou op locatie of in onze studio in Wormerveer." },
+    { title: "Montage", body: "Inclusief kleur en muziek. Je houdt één aanspreekpunt." },
+  ],
+} as const;
 
 /**
  * Two sides of the same six points. The toggle section shows one set at a

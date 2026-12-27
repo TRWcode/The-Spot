@@ -173,6 +173,10 @@
   .line-mask {
     display: block;
     overflow: hidden;
+    /* Ruimte voor de staart van g en p, die met deze krappe regelhoogte onder
+       de rand valt. De marge haalt hem er weer af, dus niets verschuift. */
+    padding-bottom: 0.14em;
+    margin-bottom: -0.14em;
   }
   .line-mask > span {
     display: block;

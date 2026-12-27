@@ -69,6 +69,8 @@ const nextConfig: NextConfig = {
         destination: NEW_ORIGIN,
         permanent: true,
       },
+      // Er is geen overzichtspagina: dat is het blok op de homepage.
+      { source: "/diensten", destination: "/#diensten", permanent: false },
     ];
   },
 };

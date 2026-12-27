@@ -5,7 +5,7 @@
  *   - tap targets under 44x44 (WCAG 2.5.8 / practical thumb size)
  *   - text below 12px
  *
- * Usage: node scripts/check-responsive.mjs [baseUrl]
+ * Usage: node scripts/check-responsive.mjs [baseUrl] [/pad,/pad]
  */
 
 import puppeteer from "puppeteer-core";
@@ -15,7 +15,18 @@ const CHROME = "C:/Program Files/Google/Chrome/Application/chrome.exe";
 const base = process.argv[2] ?? "http://localhost:3130";
 
 const WIDTHS = [320, 360, 390, 430, 600, 768, 834, 1024, 1280, 1440, 1920];
-const PAGES = ["/", "/werk", "/werk/clok", "/over-ons", "/contact", "/voorwaarden", "/disclaimer"];
+const PAGES = process.argv[3]?.split(",") ?? [
+  "/",
+  "/werk",
+  "/werk/clok",
+  "/diensten/bedrijfsvideo",
+  "/diensten/aftermovie",
+  "/diensten/social-media-content",
+  "/over-ons",
+  "/contact",
+  "/voorwaarden",
+  "/disclaimer",
+];
 
 await mkdir("shots/responsive", { recursive: true });
 

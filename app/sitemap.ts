@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site-url";
-import { legal, work } from "@/lib/content";
+import { legal, servicePages, work } from "@/lib/content";
 
 /**
  * Derived from the content rather than hand-listed: the four case pages were
@@ -15,6 +15,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/werk`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/over-ons`, lastModified: now, changeFrequency: "yearly", priority: 0.7 },
     { url: `${SITE_URL}/contact`, lastModified: now, changeFrequency: "yearly", priority: 0.7 },
+    ...servicePages.map((s) => ({
+      url: `${SITE_URL}/diensten/${s.slug}`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.9,
+    })),
     ...work.items.map((item) => ({
       url: `${SITE_URL}/werk/${item.slug}`,
       lastModified: now,

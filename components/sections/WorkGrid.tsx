@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { TileMedia } from "@/components/ui/TileMedia";
 import { Reveal } from "@/components/motion/Reveal";
-import { work } from "@/lib/content";
+import { work, type WorkItem } from "@/lib/content";
 import { logoForCase } from "@/lib/logos";
 
 /**
@@ -17,17 +17,27 @@ import { logoForCase } from "@/lib/logos";
  * index, the arrow and the rule under the caption. That is the same "gradient
  * on the active thing only" rule the nav underline follows.
  */
-export function WorkGrid({ className }: { className?: string }) {
+export function WorkGrid({
+  className,
+  slugs,
+}: {
+  className?: string;
+  /** Alleen deze cases, even groot naast elkaar. Zonder dit: alles, in bento. */
+  slugs?: WorkItem["slug"][];
+}) {
+  const items = slugs ? work.items.filter((i) => slugs.includes(i.slug)) : work.items;
+  const evenSpan = items.length === 1 ? "md:col-span-8" : "md:col-span-4";
+
   return (
     <Reveal stagger y={28} className={`grid grid-cols-1 gap-x-4 gap-y-8 md:grid-cols-12 ${className ?? ""}`}>
-      {work.items.map((item, i) => (
-        <figure key={item.slug} className={`work-item col-span-1 ${item.span}`}>
+      {items.map((item, i) => (
+        <figure key={item.slug} className={`work-item col-span-1 ${slugs ? evenSpan : item.span}`}>
           <Link href={`/werk/${item.slug}`} className="work-tile" data-cursor="play">
             <TileMedia
               poster={item.poster}
               clip={"clip" in item ? item.clip : undefined}
               alt={`${item.project}, ${item.kind}`}
-              ratio={item.ratio}
+              ratio={slugs ? "16 / 9" : item.ratio}
               sizes="(max-width: 768px) 100vw, (max-width: 1240px) 50vw, 620px"
               // Absent while a client's mark is still being collected — the tile
               // just keeps the grade and drops the chip.

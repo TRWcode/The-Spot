@@ -5,7 +5,7 @@ import Image from "next/image";
 import { YouTubeEmbed } from "@/components/ui/YouTubeEmbed";
 import { CaseStructuredData } from "@/components/site/StructuredData";
 import { CaseBody } from "@/components/sections/CaseBody";
-import { work, site } from "@/lib/content";
+import { servicePages, work, site } from "@/lib/content";
 import { logoForCase } from "@/lib/logos";
 
 type Params = { slug: string };
@@ -51,6 +51,7 @@ export default async function CasePage({ params }: { params: Promise<Params> }) 
 
   const index = work.items.findIndex((i) => i.slug === slug);
   const next = work.items[(index + 1) % work.items.length];
+  const service = servicePages.find((s) => s.cases.includes(item.slug));
   // Absent until a logo with this slug is dropped in assets-inbox/logos/.
   const logo = logoForCase(slug);
 
@@ -78,7 +79,21 @@ export default async function CasePage({ params }: { params: Promise<Params> }) 
               </div>
               <div>
                 <dt className="eyebrow">Soort</dt>
-                <dd className="mt-2 text-[17px]">{item.kind}</dd>
+                {/* De soort linkt naar de dienst waar deze case onder valt. De
+                    negatieve marge vangt het raakvlak van 44px op, zodat de
+                    regel gelijk blijft met die ernaast. */}
+                <dd className="mt-2 text-[17px]">
+                  {service ? (
+                    <Link
+                      href={`/diensten/${service.slug}`}
+                      className="-my-[10px] inline-flex min-h-[44px] items-center underline decoration-line underline-offset-4 hover:text-blue"
+                    >
+                      {item.kind}
+                    </Link>
+                  ) : (
+                    item.kind
+                  )}
+                </dd>
               </div>
             </dl>
 
